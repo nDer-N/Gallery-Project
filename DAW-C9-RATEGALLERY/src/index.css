@@ -1,0 +1,107 @@
+.titleT {
+  display:flex;
+  justify-content: center;
+  margin: 10px;
+  border-bottom: solid 3px #A13AA5;
+  color: #341435;
+  height: 10vh;
+  position: sticky ;
+  top: 0;
+  background: white;
+  z-index:10;
+}
+
+.Gallery{
+  display: flex;
+  justify-content: center;
+  min-height: 10vh;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 1%;
+  align-items: center;
+}
+
+.Desc{
+  margin:0px;
+  display: flex;
+  justify-content: center;
+  height: 6vh;
+  width: 100%;
+  background-color: #3D183E;
+  color: #FFFFFF;
+  z-index: 10;
+  position: fixed;
+  bottom: 0;
+
+}
+
+body{
+  margin: 0px;
+}
+
+.picture{
+  width: 400px;
+  height: 350px;
+  transition: 0.3s;
+  border-radius: 2%;
+}
+
+.picture:hover{
+  transform: scale(1.1);
+}
+
+@media only screen and (max-width: 600px) {
+  .picture{
+  width: 200px;
+  height: 150px;
+  transition: 0.3s;
+  border-radius: 2%;
+}
+}
+
+.card{
+  box-shadow: 2px 2px 5px gray;
+  border-radius:20px;
+  padding: 20px;
+  background-color:black;
+  display:flex;
+  justify-content: center;
+}
+
+.card2{
+  box-shadow: 2px 2px 5px gray;
+  border-radius:20px;
+  padding: 20px;
+  background-color:white;
+}
+
+.star{
+  display:flex;
+  justify-content: center;
+  font-size: 24px;
+  color: black;
+}
+
+.inactive{
+  cursor: pointer;
+}
+
+.active {
+  cursor:pointer;
+  color: gold;
+}
+
+.inactive:hover{
+  color:goldenrod;
+}
+
+.boton{
+  display:flex;
+  justify-content:center;
+}
+
+.Main {
+  display:flex;
+  justify-content: center;
+  
+}
