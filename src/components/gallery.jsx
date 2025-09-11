@@ -6,6 +6,7 @@ import { useState } from 'react'
 import Rate2 from './rate'
 import Average from './avg'
 import Star from './star'
+import Modal from './modal'
 
 
 function Gallery() {
@@ -15,11 +16,21 @@ function Gallery() {
     const [pics, setPic] = useState([{ id: 1, src: pic1, rate: 0 }, { id: 2, src: pic2, rate: 0 }, { id: 3, src: pic3, rate: 0 }, { id: 4, src: pic4, rate: 0 }]);
 
     const [average, setAverage] = useState(0);
+    const [modal, setModal] = useState(false);
 
     const AvgRating = () =>{
         const Ratings = [...pics];
         const promedio = Ratings.reduce((total, rating)=>total+ rating.rate, 0)/Ratings.length;
         setAverage(promedio);
+        setModal(true);
+
+        const ResetPics = [...pics];
+        for(let i=0; i<ResetPics.length; i++){
+            ResetPics[i].rate=0;
+        }
+            setPic(ResetPics);
+    
+
     }
 
 
@@ -37,14 +48,18 @@ function Gallery() {
                 {pics.map((pic, i) => (
                     <div className="card2" key={pic.id}>
                         <img src={pic.src} alt="pic" className="picture" />
-                        <Rate2 updateValue={sortPics} index={i} />
+                        <Rate2 updateValue={sortPics} index={i} AvgRate={AvgRating} />
                     </div>
                 ))}
                 
             </div>
            
              <Average RateVal={AvgRating}/>
+             
              <p>El promedio es: {average}</p>
+                
+                <Modal modal={modal} setModal={setModal}>
+                </Modal> 
            </div>
         
 

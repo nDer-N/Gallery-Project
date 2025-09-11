@@ -1,6 +1,6 @@
 
 function Star({StarRate, StarC, Rating}) {
-    
+  
 
   return (
     <>
