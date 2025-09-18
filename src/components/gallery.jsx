@@ -4,7 +4,7 @@ import pic3 from '../assets/Otono.jpg'
 import pic4 from '../assets/Invierno.jpg'
 import { useState } from 'react'
 import Rate2 from './rate'
-import Average from './avg'
+import Send from './avg'
 import Star from './star'
 import Modal from './modal'
 
@@ -33,6 +33,12 @@ function Gallery() {
 
     }
 
+    const reset =()=>{
+        const newPics = [...pics];
+        newPics.map((pic)=>(pic.rate=0));
+        setPic(newPics);
+    }
+
 
     const sortPics = (index, rate) => {
         const SortedPics = [...pics];
@@ -54,11 +60,14 @@ function Gallery() {
                 
             </div>
            
-             <Average RateVal={AvgRating}/>
+             <Send onClick={AvgRating}>AVERAGE</Send>
              
-             <p>El promedio es: {average}</p>
+             
                 
-                <Modal modal={modal} setModal={setModal}>
+                <Modal isOpen={modal} onClose={()=>setModal(false)}>
+                    <h2>Gallery Score</h2>
+                    <p>The average rating is: {average}</p>
+                    <Send onClick={reset}>RESET</Send>
                 </Modal> 
            </div>
         

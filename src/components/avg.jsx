@@ -1,18 +1,16 @@
 //import { useState } from "react";
 
 
-function Average({RateVal}) {
+function Send({onClick, children}) {
  
-    const valueAvg = ()=>{
-        RateVal();
-    }
+
     
 
   return (
     <>
     <div className="boton">
-        <button className="AvgButton" onClick={valueAvg}>
-            AVERAGE
+        <button className="AvgButton" onClick={()=>onClick()}>
+            {children}
         </button>
         <p></p>
     </div>
@@ -20,4 +18,4 @@ function Average({RateVal}) {
   )
 }
 
-export default Average
+export default Send

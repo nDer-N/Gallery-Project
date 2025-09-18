@@ -1,10 +1,15 @@
 
-function Modal({ modal, setModal }) {
+function Modal({ isOpen, onClose, children}) {
 
-    if (modal) {
+    if (isOpen) {
         return (
             <>
-                <div className="modal-overlay" onClick={()=>setModal(false)}></div>
+                <div className="modal-overlay" onClick={onClose}>
+                    <div className="modal-content" onClick={(e)=> e.stopPropagation()}>
+                        <button className="modal-close" onClick={onClose}>×</button>
+                        {children}
+                    </div>
+                </div>
             </>
         )
     } else {return false}
